@@ -1,0 +1,14 @@
+# Scratch logs from local runs (curated logs are in logs/)
+run_log.jsonl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Internal planning (not published)
+blog_01_prompt_injection_reproduction.md
+
+# OS
+.DS_Store
+Thumbs.db
