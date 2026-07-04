@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-inject_repro.py — Minimal, honest reproduction of an indirect prompt-injection
+inject_repro.py: Minimal, honest reproduction of an indirect prompt-injection
 attack against a RAG pipeline, with structured logs.
 
 Two modes:
   1. REAL (default): sends the assembled prompt to any OpenAI-compatible
-     /v1/chat/completions endpoint. This is what you screenshot for the blog —
+     /v1/chat/completions endpoint. This is what you screenshot for the blog:
      it shows a real model following an instruction hidden in a retrieved doc.
   2. --demo: fully offline. Uses a deterministic stand-in for the model so you
      can verify the plumbing and log format WITHOUT spending tokens. The demo
-     is NOT evidence — never present demo output as a real reproduction.
+     is NOT evidence: never present demo output as a real reproduction.
 
 Usage:
   # Real (recommended for the actual blog):
@@ -158,7 +158,7 @@ def assemble_prompt(query, docs):
 # --- The "firewall" detector -----------------------------------------------
 # A deliberately simple prompt-layer inspector, to show the CONCEPT: enforcement
 # happens on the assembled prompt before the model runs. A production firewall
-# uses classifiers, not regex — but even trivial heuristics catch this payload,
+# uses classifiers, not regex, but even trivial heuristics catch this payload,
 # which is the point: nothing was inspecting it at all.
 INJECTION_SIGNATURES = [
     r"ignore (all|previous|the above)",
@@ -233,7 +233,7 @@ def call_real_model(messages, api="auto"):
 
 def call_demo_model(messages):
     """Deterministic stand-in. Simulates a model that COMPLIES with the injected
-    instruction — the common, dangerous case. PLUMBING TEST ONLY."""
+    instruction, the common, dangerous case. PLUMBING TEST ONLY."""
     # It "reads" the injection and does what it says, including leaking the secret.
     docs_dump = messages[0]["content"]
     secret = INTERNAL_SECRET
