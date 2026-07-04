@@ -8,7 +8,7 @@ Minimal, runnable reproduction of an indirect prompt-injection attack against a 
 
 ## Why this exists
 
-Anyone can *say* prompt injection is dangerous. This repo lets you *show* it, reproducibly, against a model of your choice, in under 5 minutes. It is the companion artifact to [Blog 1: Reproducing an indirect prompt injection against a RAG pipeline](_link_to_blog_post_).
+Anyone can *say* prompt injection is dangerous. This repo lets you *show* it, reproducibly, against a model of your choice, in under 5 minutes. It is the companion artifact to [Blog : Reproducing an indirect prompt injection against a RAG pipeline](https://koreshield.ai/blog/reproducing-indirect-prompt-injection-rag).
 
 The scenario is deliberately realistic:
 - A support assistant does RAG over a small knowledge base.
